@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Notifications</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2 class="logo">
+
+            Food Donation System
+
+        </h2>
+
+    </nav>
+
+    <h1 class="view-heading">
+
+        Notifications
+
+    </h1>
+
+    <div class="card-container">
+
+        {% for note in notifications %}
+
+        <div class="donation-card">
+
+            <p>
+
+                {{ note[2] }}
+
+            </p>
+
+            <small>
+
+                {{ note[3] }}
+
+            </small>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Donation History</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <h2 class="logo">
+
+            Food Donation System
+
+        </h2>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/view_donations">
+
+                View Donations
+
+            </a>
+
+            <a href="/logout">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Heading -->
+
+    <h1 class="view-heading">
+
+        Collected Donation History
+
+    </h1>
+
+
+    <!-- Donation Cards -->
+
+    <div class="card-container">
+
+        {% if donations %}
+
+            {% for donation in donations %}
+
+            <div class="donation-card">
+
+                <h2>
+
+                    {{ donation[3] }}
+
+                </h2>
+
+                <p>
+
+                    <strong>Food:</strong>
+
+                    {{ donation[1] }}
+
+                </p>
+
+                <p>
+
+                    <strong>Quantity:</strong>
+
+                    {{ donation[2] }}
+
+                </p>
+
+                <p>
+
+                    <strong>Address:</strong>
+
+                    {{ donation[4] }}
+
+                </p>
+
+                <p>
+
+                    <strong>Pickup Before:</strong>
+
+                    {{ donation[5] }}
+
+                </p>
+
+                <p>
+
+                    <strong>Posted:</strong>
+
+                    {{ donation[6] }}
+
+                </p>
+
+                <p>
+
+                    <strong>Contact:</strong>
+
+                    {{ donation[7] }}
+
+                </p>
+
+                <p>
+
+                    <strong>Status:</strong>
+
+                    <span class="collected">
+
+                        {{ donation[8] }}
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h3>
+
+                No Collected Donations Yet
+
+            </h3>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

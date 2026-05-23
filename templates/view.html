@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>View Donations</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav>
+
+        <h2 class="logo">
+
+            Food Donation System
+
+        </h2>
+
+        <div class="nav-links">
+
+            <a href="/ngo_home">
+
+                Home
+
+            </a>
+
+            <a href="/view_donations">
+
+                View Donations
+
+            </a>
+
+            <a href="/history">
+
+                History
+
+            </a>
+
+            <a href="/logout">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE HEADING -->
+
+    <h1 class="view-heading">
+
+        Available Food Donations
+
+    </h1>
+
+
+    <!-- DASHBOARD STATS -->
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+
+            <h2>{{ total }}</h2>
+
+            <p>Total Donations</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{ available }}</h2>
+
+            <p>Available</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>{{ collected }}</h2>
+
+            <p>Collected</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH BAR -->
+
+    <form method="GET"
+    action="/view_donations"
+    class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by place or city">
+
+        <button type="submit">
+
+            Search
+
+        </button>
+
+    </form>
+
+
+    <!-- DONATION CARDS -->
+
+    <div class="card-container">
+
+        {% if donations %}
+
+            {% for donation in donations %}
+
+            <div class="donation-card">
+
+                <!-- HOTEL NAME -->
+
+                <h2>
+
+                    {{ donation[3] }}
+
+                </h2>
+
+
+                <!-- FOOD DETAILS -->
+
+                <p>
+
+                    <strong>Food:</strong>
+
+                    {{ donation[1] }}
+
+                </p>
+
+
+                <!-- QUANTITY -->
+
+                <p>
+
+                    <strong>Quantity:</strong>
+
+                    {{ donation[2] }}
+
+                </p>
+
+
+                <!-- ADDRESS -->
+
+                <p>
+
+                    <strong>Address:</strong>
+
+                    {{ donation[4] }}
+
+                </p>
+
+
+                <!-- PICKUP TIME -->
+
+                <p>
+
+                    <strong>Pickup Before:</strong>
+
+                    {{ donation[5] }}
+
+                </p>
+
+
+                <!-- POSTED TIME -->
+
+                <p>
+
+                    <strong>Posted:</strong>
+
+                    {{ donation[6] }}
+
+                </p>
+
+
+                <!-- CONTACT -->
+
+                <p>
+
+                    <strong>Contact:</strong>
+
+                    {{ donation[7] }}
+
+                </p>
+
+
+                <!-- STATUS -->
+
+                <p>
+
+                    <strong>Status:</strong>
+
+                    <span class="
+                    {% if donation[8] == 'Available' %}
+
+                        available
+
+                    {% elif donation[8] == 'Booked' %}
+
+                        booked
+
+                    {% else %}
+
+                        collected
+
+                    {% endif %}
+                    ">
+
+                        {{ donation[8] }}
+
+                    </span>
+
+                </p>
+
+
+                <!-- BOOK BUTTON -->
+
+                {% if donation[8] == 'Available' %}
+
+                <form action="/book/{{ donation[0] }}"
+                method="POST">
+
+                    <button type="submit">
+
+                        Book Donation
+
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+
+                <!-- COLLECT BUTTON -->
+
+                {% if donation[8] == 'Accepted' %}
+                <form action="/collect/{{ donation[0] }}"
+                method="POST">
+
+                    <button type="submit">
+
+                        Mark as Collected
+
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <h3>
+
+                No donations found for this location.
+
+            </h3>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Hotel Register</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Hotel Registration</h1>
+
+        <form method="POST">
+
+            <input type="text"
+            name="hotel_name"
+            placeholder="Hotel / Restaurant Name"
+            required>
+
+            <input type="text"
+            name="address"
+            placeholder="Hotel Address"
+            required>
+
+            <input type="text"
+            name="contact"
+            placeholder="Contact Number"
+            required>
+
+           <input
+            type="text"
+            name="username"
+            placeholder="Username"
+            pattern="[A-Za-z][A-Za-z0-9]*"
+            title="Username must start with a letter and can contain letters and numbers only"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+            title="Password must contain at least 8 characters, one uppercase letter, one lowercase letter, and one number"
+            required>
+
+            <button type="submit">
+
+                Register
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/hotel_login">
+
+            Already have an account?
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

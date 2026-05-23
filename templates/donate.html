@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Donation Form</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+    <h2 class="logo">Food Donation System</h2>
+
+    <div class="nav-links">
+
+        <a href="/">Home</a>
+
+        <a href="/donate">Donate Food</a>
+
+    </div>
+
+</nav>
+
+    <div class="form-container">
+
+        <h1>Food Donation Form</h1>
+
+<form method="POST">
+            <!-- Food Details -->
+
+            <textarea name="food_details" placeholder="Enter available food items" required></textarea>
+
+            <!-- Quantity -->
+
+            <input
+                type="text"
+                name="quantity"
+                placeholder="Quantity (Ex: 20 packets)"
+                required>
+
+
+            <!-- Pickup Time -->
+
+            <label for="pickup_time">
+                Pickup Before Time
+            </label>
+
+            <input
+                type="time"
+                id="pickup_time"
+                name="pickup_time"
+                required>
+
+            <!-- Submit Button -->
+
+            <button type="submit">
+                Submit Donation
+            </button>
+
+        </form>
+
+    </div>
+
+
+</body>
+
+</html>

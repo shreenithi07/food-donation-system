@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>NGO Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+        <h2 class="logo">
+
+            Food Donation System
+
+        </h2>
+
+        <div class="nav-links">
+
+            <a href="/view_donations">
+
+                View Donations
+
+            </a>
+
+            <a href="/history">
+
+                History
+
+            </a>
+
+            <a href="/notifications">
+
+                Notifications
+
+            </a>
+
+            <a href="/logout">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </nav>
+
+    <div class="content">
+
+        <h1>Welcome {{ session['ngo'] }}</h1>
+
+        <p>
+
+            Help collect and distribute food
+            to needy people.
+
+        </p>
+
+        <a href="/view_donations">
+
+            <button>
+
+                View Donations
+
+            </button>
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

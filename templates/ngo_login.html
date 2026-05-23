@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>NGO Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>NGO Login</h1>
+
+        <form method="POST">
+
+            <input type="text"
+            name="username"
+            placeholder="Username"
+            required>
+
+            <input type="password"
+            name="password"
+            placeholder="Password"
+            required>
+
+            <button type="submit">
+
+                Login
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/ngo_register">
+
+            Create New Account
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>

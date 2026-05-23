@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Donor</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <nav>
+
+    <h2 class="logo">
+
+        Food Donation System
+
+    </h2>
+
+    <div class="nav-links">
+
+        <a href="/donor">
+
+            Home
+
+        </a>
+
+        <a href="/donate">
+
+            Donate Food
+
+        </a>
+
+        <a href="/my_donations/{{ session['hotel'] }}">
+
+            My Donations
+
+        </a>
+
+        <a href="/notifications">
+
+            Notifications
+
+        </a>
+
+        <a href="/logout">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+    <div class="content">
+
+       <h1>
+
+    Welcome {{ session['hotel'] }}
+
+</h1>
+
+<p>
+
+    Help reduce food waste by donating
+    excess food to NGOs.
+
+</p>
+
+        <a href="/donate">
+
+            <button>
+
+                Donate Food
+
+            </button>
+
+        </a>
+
+
+    </div>
+
+</body>
+
+</html>
